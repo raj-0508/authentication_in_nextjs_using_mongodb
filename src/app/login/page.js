@@ -36,8 +36,24 @@ export default function LoginPage() {
     <div className="w-full max-w-md bg-white rounded-lg shadow p-6 mx-auto">
       <h1 className="text-2xl font-semibold mb-4 text-center">Login</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <input className="w-full border rounded px-3 py-2" type="email" placeholder="Email" onChange={(e) => setForm({ ...form, email: e.target.value })} />
-        <input className="w-full border rounded px-3 py-2" type="password" placeholder="Password" onChange={(e) => setForm({ ...form, password: e.target.value })} />
+        <input
+          className="w-full border rounded px-3 py-2"
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Email"
+          autoComplete="email"
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+        />
+        <input
+          className="w-full border rounded px-3 py-2"
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Password"
+          autoComplete="current-password"
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
+        />
         <button type="submit" className="w-full bg-indigo-600 text-white rounded py-2 hover:bg-indigo-700">Login</button>
       </form>
       {!!msg && <p className="mt-3 text-center text-sm text-gray-600">{msg}</p>}
