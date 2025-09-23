@@ -14,6 +14,22 @@ export default function RegisterPage() {
     const res = await fetch("/api/auth/register", { method: "POST", body: data, credentials: "include" });
     const result = await res.json();
     setMsg(result.message);
+    if (res.ok) {
+      // Try auto-login using the same credentials, then navigate
+      const loginRes = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email: form.email, password: form.password }),
+      });
+      if (loginRes.ok) {
+        try {
+          window.location.assign("/dashboard");
+        } catch {
+          window.location.href = "/dashboard";
+        }
+      }
+    }
   };
 
   return (

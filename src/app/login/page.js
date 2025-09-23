@@ -17,7 +17,19 @@ export default function LoginPage() {
     });
     const result = await res.json();
     setMsg(result.message);
-    if (res.ok) router.push("/dashboard");
+    if (res.ok) {
+      try {
+        router.replace("/dashboard");
+        // Fallback in case client-side routing is blocked by caching on Vercel
+        setTimeout(() => {
+          if (window.location.pathname !== "/dashboard") {
+            window.location.assign("/dashboard");
+          }
+        }, 50);
+      } catch {
+        window.location.assign("/dashboard");
+      }
+    }
   };
 
   return (
