@@ -11,18 +11,30 @@ export async function POST(req) {
   try {
     const { email, password } = await req.json();
     if (!email || !password) {
-      return new Response(JSON.stringify({ message: "email and password are required" }), { status: 400, headers: { "Content-Type": "application/json" } });
+      return new Response(
+        JSON.stringify({ message: "email and password are required" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
     }
     await dbConnect();
 
     const user = await User.findOne({ email: String(email).toLowerCase() });
-    if (!user) return new Response(JSON.stringify({ message: "Invalid credentials" }), { status: 401, headers: { "Content-Type": "application/json" } });
+    if (!user)
+      return new Response(JSON.stringify({ message: "Invalid credentials" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
 
     const valid = await bcrypt.compare(password, user.password);
-    if (!valid) return new Response(JSON.stringify({ message: "Invalid credentials" }), { status: 401 });
+    if (!valid)
+      return new Response(JSON.stringify({ message: "Invalid credentials" }), {
+        status: 401,
+      });
 
     if (!process.env.JWT_SECRET) throw new Error("JWT secret missing");
-    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
 
     return new Response(JSON.stringify({ message: "Logged in" }), {
       status: 200,

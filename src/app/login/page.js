@@ -1,6 +1,19 @@
 "use client";
+
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { useRouter } from "next/navigation"
+import { Label } from "@radix-ui/react-label";
+import { Input } from "@/components/ui/input";
+
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -15,12 +28,14 @@ export default function LoginPage() {
       body: JSON.stringify(form),
       credentials: "include",
     });
+
     const result = await res.json();
     setMsg(result.message);
+
     if (res.ok) {
       try {
         router.replace("/dashboard");
-        // Fallback in case client-side routing is blocked by caching on Vercel
+        // fallback in case client-side routing fails
         setTimeout(() => {
           if (window.location.pathname !== "/dashboard") {
             window.location.assign("/dashboard");
@@ -33,30 +48,60 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white rounded-lg shadow p-6 mx-auto">
-      <h1 className="text-2xl font-semibold mb-4 text-center">Login</h1>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <input
-          className="w-full border rounded px-3 py-2"
-          id="email"
-          name="email"
-          type="email"
-          placeholder="Email"
-          autoComplete="email"
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-        />
-        <input
-          className="w-full border rounded px-3 py-2"
-          id="password"
-          name="password"
-          type="password"
-          placeholder="Password"
-          autoComplete="current-password"
-          onChange={(e) => setForm({ ...form, password: e.target.value })}
-        />
-        <button type="submit" className="w-full bg-indigo-600 text-white rounded py-2 hover:bg-indigo-700">Login</button>
+    <Card className="w-full max-w-sm mx-auto">
+      <CardHeader>
+        <CardTitle>Login to your account</CardTitle>
+        <CardDescription>
+          Enter your email and password to login
+        </CardDescription>
+      </CardHeader>
+
+      <form onSubmit={handleSubmit}>
+        <CardContent className="flex flex-col gap-6">
+          <div className="grid gap-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="m@example.com"
+              autoComplete="email"
+              required
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <div className="flex items-center">
+              <Label htmlFor="password">Password</Label>
+              <a
+                href="#"
+                className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+              >
+                Forgot your password?
+              </a>
+            </div>
+            <Input
+              id="password"
+              type="password"
+              placeholder="********"
+              autoComplete="current-password"
+              required
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+            />
+          </div>
+        </CardContent>
+
+        <CardFooter className="flex-col gap-2">
+          <Button type="submit" className="w-full">
+            Login
+          </Button>
+          {!!msg && (
+            <p className="mt-2 text-center text-sm text-gray-600">{msg}</p>
+          )}
+        </CardFooter>
       </form>
-      {!!msg && <p className="mt-3 text-center text-sm text-gray-600">{msg}</p>}
-    </div>
+    </Card>
   );
 }

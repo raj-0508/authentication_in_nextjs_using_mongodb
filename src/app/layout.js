@@ -15,9 +15,15 @@ export default function RootLayout({ children }) {
           <div className="container mx-auto flex justify-between items-center p-4">
             <h1 className="font-bold text-lg">Auth App</h1>
             <nav className="space-x-4">
-              <Link href="/" className="hover:underline">Home</Link>
-              <a href="/login" className="hover:underline">Login</a>
-              <a href="/register" className="hover:underline">Register</a>
+              <Link href="/" className="hover:underline">
+                Home
+              </Link>
+              <a href="/login" className="hover:underline">
+                Login
+              </a>
+              <a href="/register" className="hover:underline">
+                Register
+              </a>
             </nav>
           </div>
         </header>
