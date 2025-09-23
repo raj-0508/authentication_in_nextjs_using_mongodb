@@ -2,6 +2,9 @@
 
 Production-ready authentication with user registration (with optional avatar upload), login via HTTP-only JWT cookie, protected dashboard, and profile fetch.
 
+### Live Demo
+- Deployed on Vercel: [authentication-in-nextjs-using-mong.vercel.app](https://authentication-in-nextjs-using-mong.vercel.app/)
+
 ### What you'll learn
 - How to model users with `name`, `email` (unique), `password` in Mongoose
 - Connecting to MongoDB with pooled connections and timeouts
