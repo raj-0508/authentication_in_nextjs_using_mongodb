@@ -11,8 +11,7 @@ export default function RegisterPage() {
     const data = new FormData();
     Object.keys(form).forEach((key) => data.append(key, form[key]));
     if (image) data.append("image", image);
-
-    const res = await fetch("/api/auth/register", { method: "POST", body: data });
+    const res = await fetch("/api/auth/register", { method: "POST", body: data, credentials: "include" });
     const result = await res.json();
     setMsg(result.message);
   };

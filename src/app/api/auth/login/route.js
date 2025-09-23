@@ -4,6 +4,9 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import cookie from "cookie";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(req) {
   try {
     const { email, password } = await req.json();
@@ -25,6 +28,7 @@ export async function POST(req) {
       status: 200,
       headers: {
         "Content-Type": "application/json",
+        "Cache-Control": "no-store",
         "Set-Cookie": cookie.serialize("token", token, {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",

@@ -2,6 +2,9 @@ import dbConnect from "@/lib/dbConnect";
 import User from "@/models/user";
 import jwt from "jsonwebtoken";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET(req) {
   await dbConnect();
   const token = req.headers.get("cookie")?.split(";")
